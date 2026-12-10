@@ -404,6 +404,8 @@ impl KeyboardHandler for State {
             }
             mask.apply(&event.xkb_state); // Restore the state
             action
+        } else if self.config.exit_if_no_match && !event.keysym.is_modifier_key() {
+            Some(menu::Action::Quit)
         } else {
             None
         };
@@ -412,8 +414,6 @@ impl KeyboardHandler for State {
                 self.kbd_repeat = Some((Timer::new(repeat.delay, repeat.interval), action.clone()));
             }
             self.handle_action(conn, action);
-        } else if self.config.exit_if_no_match {
-            self.handle_action(conn, menu::Action::Quit);
         }
     }
 
