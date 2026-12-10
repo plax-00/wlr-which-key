@@ -404,7 +404,7 @@ impl KeyboardHandler for State {
             }
             mask.apply(&event.xkb_state); // Restore the state
             action
-        } else if self.config.exit_if_no_match {
+        } else if self.config.exit_if_no_match && !event.keysym.is_modifier_key() {
             Some(menu::Action::Quit)
         } else {
             None
